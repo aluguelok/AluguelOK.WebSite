@@ -8,7 +8,14 @@
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1";
 
+  var _scriptSrc =
+    (document.currentScript && document.currentScript.src) || "";
+
   var CONFIG = {
+    // Enquanto AluguelOK.App não estiver no ar, todos os triggers para o App
+    // redirecionam para a página de "Lançamento Em Breve".
+    PRE_LAUNCH_MODE: true,
+    LAUNCHING_SOON_FILE: "em-breve.html",
     APP_BASE_URL: isLocal
       ? "https://localhost:7263"
       : "https://app.aluguelok.com.br",
@@ -186,11 +193,31 @@
     return "G";
   }
 
+  function getLaunchingSoonBaseUrl() {
+    if (_scriptSrc) {
+      try {
+        return new URL("../" + CONFIG.LAUNCHING_SOON_FILE, _scriptSrc).href;
+      } catch (e) {}
+    }
+    var path = window.location.pathname || "/";
+    if (/\/(artigos|ferramentas|lp)\//i.test(path)) {
+      return "../" + CONFIG.LAUNCHING_SOON_FILE;
+    }
+    return "./" + CONFIG.LAUNCHING_SOON_FILE;
+  }
+
   function buildAppUrl(profile, variant, cta) {
-    var base = CONFIG.APP_BASE_URL.replace(/\/+$/, "");
     var params = new URLSearchParams();
-    params.set("lp", variant);
+    if (variant) params.set("lp", variant);
     if (cta) params.set("c", cta);
+
+    if (CONFIG.PRE_LAUNCH_MODE) {
+      if (profile) params.set("p", profile);
+      var soonQuery = params.toString();
+      return getLaunchingSoonBaseUrl() + (soonQuery ? "?" + soonQuery : "");
+    }
+
+    var base = CONFIG.APP_BASE_URL.replace(/\/+$/, "");
 
     if (profile === "Inquilino" || profile === "Proprietario") {
       return base + "/Upload/" + profile + "?" + params.toString();
@@ -457,6 +484,7 @@
     }
 
     // Execução via index.html (Orquestrador A/B/C proporcional via API com fallback aleatório garantido)
+    bindCTAs(resolveStoredOrForcedVariant() || "SITE");
     resolveVariantProportionalAsync()
       .then(function (assigned) {
         return mountOrchestratedVariant(assigned);
