@@ -13,11 +13,13 @@
   window.addEventListener("load", hidePageLoader);
 
   function getSavedTheme() {
-    var theme = localStorage.getItem("Inazuma_WebTheme");
+    var theme =
+      localStorage.getItem("AluguelOK_WebTheme") ||
+      localStorage.getItem("Inazuma_WebTheme");
     if (theme !== "light" && theme !== "dark") {
       theme = "light";
-      localStorage.setItem("Inazuma_WebTheme", theme);
     }
+    localStorage.setItem("AluguelOK_WebTheme", theme);
     return theme;
   }
 
@@ -142,7 +144,7 @@
       webTheme.dataset.themeBound = "true";
       webTheme.addEventListener("click", function () {
         var nextTheme = getSavedTheme() === "dark" ? "light" : "dark";
-        localStorage.setItem("Inazuma_WebTheme", nextTheme);
+        localStorage.setItem("AluguelOK_WebTheme", nextTheme);
         applyTheme(nextTheme);
       });
     }
@@ -172,87 +174,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-
-    // Tabs (legacy + artigos/ferramentas)
-    var tabs = document.querySelectorAll(".tabs");
-    tabs.forEach(function (tab) {
-      if (tab.dataset.tabsBound) return;
-      tab.dataset.tabsBound = "true";
-
-      var links = tab.querySelectorAll(".tabs-nav .tabs-link");
-      var contents = tab.querySelectorAll(".tabs-content");
-      if (!links.length || !contents.length) return;
-
-      function activateTab(activeLink) {
-        var targetId = activeLink.dataset.webTarget;
-        var targetEl = document.getElementById(targetId);
-        if (!targetEl) return;
-
-        contents.forEach(function (c) {
-          c.classList.add("hide");
-          c.classList.add("hidden");
-        });
-        links.forEach(function (l) {
-          l.classList.remove("active");
-          l.setAttribute("aria-selected", "false");
-        });
-
-        activeLink.classList.add("active");
-        activeLink.setAttribute("aria-selected", "true");
-        targetEl.classList.remove("hide");
-        targetEl.classList.remove("hidden");
-      }
-
-      activateTab(links[0]);
-
-      links.forEach(function (link) {
-        var targetId = link.dataset.webTarget;
-        if (document.getElementById(targetId)) {
-          link.addEventListener("click", function () {
-            activateTab(link);
-          });
-        } else {
-          link.disabled = true;
-        }
-      });
-    });
-
-    // Portfolio filter (kept for backwards compatibility)
-    var portfolioFilters = document.querySelectorAll(".portfolio-menu button");
-    portfolioFilters.forEach(function (filter) {
-      if (filter.dataset.filterBound) return;
-      filter.dataset.filterBound = "true";
-      filter.addEventListener("click", function () {
-        portfolioFilters.forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        this.classList.add("active");
-
-        var selected = filter.getAttribute("data-filter");
-        var itemsToHide = document.querySelectorAll(
-          '.portfolio-grid .portfolio :not([data-filter="' + selected + '"])'
-        );
-        var itemsToShow = document.querySelectorAll(
-          '.portfolio-grid .portfolio [data-filter="' + selected + '"]'
-        );
-
-        if (selected === "all") {
-          itemsToHide = [];
-          itemsToShow = document.querySelectorAll(
-            ".portfolio-grid .portfolio [data-filter]"
-          );
-        }
-
-        itemsToHide.forEach(function (el) {
-          el.parentElement.classList.add("hide");
-          el.parentElement.classList.remove("show");
-        });
-        itemsToShow.forEach(function (el) {
-          el.parentElement.classList.remove("hide");
-          el.parentElement.classList.add("show");
-        });
-      });
-    });
   }
 
   if (document.readyState === "loading") {

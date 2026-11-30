@@ -208,9 +208,6 @@
   .ic-navbar.sticky:not(.ic-navbar-custom) .ic-navbar-logo {
     @apply text-body-light-12 dark:text-body-dark-12;
   }
-  .ic-navbar.sticky:not(.ic-navbar-custom) .ic-navbar-logo #NavbarBrandIcon {
-    @apply fill-primary;
-  }
   .ic-navbar.sticky:not(.ic-navbar-custom) .ic-navbar-toggler {
     @apply text-body-light-12 dark:text-body-dark-12;
   }
@@ -232,21 +229,6 @@
   }
   .ic-navbar.sticky:not(.ic-navbar-custom) .btn-navbar {
     @apply bg-primary hover:bg-primary-light-10 dark:hover:bg-primary-dark-10 hover:text-primary-color;
-  }
-
-  #home:not(.lp-custom-hero) {
-    @apply bg-no-repeat bg-center bg-cover;
-    background-image: radial-gradient(
-      circle at top right,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.1) 28%,
-      rgba(255, 255, 255, 0.075) 28%,
-      rgba(255, 255, 255, 0.075) 45%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0.05) 63%,
-      rgba(255, 255, 255, 0.025) 63%,
-      rgba(255, 255, 255, 0.025) 100%
-    );
   }
 
   .lp-a-grid-bg {
@@ -274,45 +256,6 @@
     @apply bg-body-striped-light dark:bg-body-striped-dark;
   }
 
-  .tabs-nav .tabs-link.active {
-    @apply bg-primary text-primary-color;
-  }
-  .tabs .tabs-content {
-    @apply block;
-  }
-  .tabs .tabs-content.hide {
-    @apply hidden;
-  }
-
-  .portfolio-menu button.active {
-    @apply text-primary-color bg-primary;
-  }
-  .portfolio.show {
-    @apply block;
-  }
-  .portfolio.hide {
-    @apply hidden;
-  }
-
-  #call-action {
-    background-image: radial-gradient(
-      circle at top left,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.1) 28%,
-      rgba(255, 255, 255, 0.075) 28%,
-      rgba(255, 255, 255, 0.075) 45%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0.05) 63%,
-      rgba(255, 255, 255, 0.025) 63%,
-      rgba(255, 255, 255, 0.025) 100%
-    );
-  }
-
-  .common-carousel .swiper-button-prev,
-  .common-carousel .swiper-button-next {
-    @apply !static m-0 h-12 w-12 rounded-lg text-[22px] bg-body-light-1 dark:bg-body-dark-12/10 text-body-light-12 dark:text-body-dark-12 shadow-lg hover:bg-primary hover:text-primary-color focus:bg-primary focus:text-primary-color after:hidden;
-  }
-
   [data-web-trigger="scroll-top"].is-hided {
     @apply opacity-0 invisible;
   }
@@ -324,44 +267,8 @@
   .row > * {
     @apply box-border w-full max-w-full px-3 mt-8;
   }
-  .col {
-    @apply flex-grow flex-shrink-0 basis-0;
-  }
-  .col-auto {
-    @apply w-auto;
-  }
-  .col-1 {
-    @apply w-1/12;
-  }
-  .col-2 {
-    @apply w-1/6;
-  }
-  .col-3 {
-    @apply w-1/4;
-  }
-  .col-4 {
-    @apply w-1/3;
-  }
-  .col-5 {
-    @apply w-5/12;
-  }
   .col-6 {
     @apply w-1/2;
-  }
-  .col-7 {
-    @apply w-7/12;
-  }
-  .col-8 {
-    @apply w-2/3;
-  }
-  .col-9 {
-    @apply w-3/4;
-  }
-  .col-10 {
-    @apply w-10/12;
-  }
-  .col-11 {
-    @apply w-11/12;
   }
   .col-12 {
     @apply w-full;
