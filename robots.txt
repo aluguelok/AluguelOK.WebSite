@@ -28,4 +28,4 @@ User-agent: OmgiliBot
 Allow: /
 
 # 3. Caminho do Mapa do Site
-Sitemap: https://www.aluguelok.com.br/sitemap.xml
+Sitemap: https://aluguelok.com.br/sitemap.xml

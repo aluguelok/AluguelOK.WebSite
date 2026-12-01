@@ -9,14 +9,14 @@
     <meta name="keywords" content="gerador de recibo de aluguel pdf, recibo de aluguel, modelo recibo aluguel, imprimir recibo aluguel" />
     <meta name="author" content="AluguelOK" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.aluguelok.com.br/ferramentas/gerador-recibo-aluguel.html" />
+    <link rel="canonical" href="https://aluguelok.com.br/ferramentas/gerador-recibo-aluguel.html" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Gerador de Recibo de Aluguel em PDF | AluguelOK" />
     <meta property="og:description" content="Preencha os dados e gere na hora um recibo de locação com validade legal, valor por extenso automático e formatação comercial." />
-    <meta property="og:url" content="https://www.aluguelok.com.br/ferramentas/gerador-recibo-aluguel.html" />
+    <meta property="og:url" content="https://aluguelok.com.br/ferramentas/gerador-recibo-aluguel.html" />
     <meta property="og:site_name" content="AluguelOK" />
-    <meta property="og:image" content="https://www.aluguelok.com.br/img/hero.png" />
+    <meta property="og:image" content="https://aluguelok.com.br/img/hero.png" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
@@ -315,7 +315,7 @@
 
                             <!-- Watermark / Footer na impressão -->
                             <div class="absolute bottom-6 left-0 w-full text-center text-xs text-gray-400 font-mono">
-                                Documento gerado gratuitamente via plataforma AluguelOK (www.aluguelok.com.br)
+                                Documento gerado gratuitamente via plataforma AluguelOK (aluguelok.com.br)
                             </div>
                         </div>
 
@@ -662,11 +662,9 @@
                             // Fetch Cidades IBGE SP (Autocomplete customizado)
                             let ibgeCidades = [];
                             fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/SP/municipios')
-                                .then(r => r.json())
-                                .then(data => {
-                                    ibgeCidades = data.map(mun => mun.nome + " - SP");
-                                })
-                                .catch(err => console.error("Falha ao buscar cidades:", err));
+                                .then(r => (r && r.ok ? r.json() : []))
+                                .then(data => { if (Array.isArray(data)) ibgeCidades = data.map(mun => mun.nome + ' - SP'); })
+                                .catch(() => { /* fallback silencioso */ });
 
                             function removerAcentos(str) {
                                 return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
