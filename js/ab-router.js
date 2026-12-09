@@ -252,6 +252,7 @@
 
   function trackClarity(variant, eventName) {
     try {
+      if (isLocal || window.location.protocol === "file:") return;
       if (typeof window.clarity === "function") {
         window.clarity("set", "ab_variant", variant);
         window.clarity("set", "ab_source", _assignmentSource);

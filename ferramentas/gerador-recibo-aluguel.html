@@ -109,13 +109,15 @@
             }
         ]
     </script>
-    <!-- Microsoft Clarity -->
+    <!-- Microsoft Clarity (somente produção; ignorado em ambiente local) -->
     <script type="text/javascript">
-                        (function(c,l,a,r,i,t,y){
-                            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                        })(window, document, "clarity", "script", "y18bdk5t96");
+        (function(c,l,a,r,i,t,y){
+            var h=(c.location&&c.location.hostname||"").toLowerCase();
+            if((c.location&&c.location.protocol==="file:")||!h||/^(localhost|0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(h)||/\.(localhost|local)$/i.test(h))return;
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "y18bdk5t96");
     </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
