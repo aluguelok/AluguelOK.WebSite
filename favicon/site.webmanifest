@@ -1,7 +1,7 @@
 {
-  "name": "AluguelOK - O App de Gestão Imobiliária Simplificada",
+  "name": "AluguelOK | Auditoria e Análise de Contratos de Aluguel com IA",
   "short_name": "AluguelOK",
-  "description": "Plataforma de gestão imobiliária simplificada para proprietários autônomos, inquilinos e imobiliárias.",
+  "description": "Plataforma de Inteligência Artificial para auditar e analisar contratos de aluguel para inquilinos e proprietários.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
