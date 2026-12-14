@@ -226,6 +226,8 @@
           <a href="./index.html" class="text-slate-300 hover:text-white transition">Início</a>
           <a href="./artigos/index.html" class="text-slate-300 hover:text-white transition">Artigos</a>
           <a href="./ferramentas/index.html" class="text-slate-300 hover:text-white transition">Calculadoras</a>
+          <a href="https://app.aluguelok.com.br/Policy" data-cta="footer_policy" data-profile="Policy" class="text-slate-300 hover:text-white transition">Termos e Privacidade</a>
+          <a href="https://app.aluguelok.com.br/Help" data-cta="footer_help" data-profile="Help" class="text-slate-300 hover:text-white transition">Central de Ajuda</a>
         </div>
       </div>
       <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-2">
@@ -255,9 +257,11 @@
         } else if (profile === "Proprietario" || profile === "P") {
           msg = "Pré-Análise Gratuita (Perfil Proprietário): estamos liberando o envio de minutas muito em breve.";
         } else if (profile === "Policy" || cta === "footer_policy") {
-          msg = "A Política de Privacidade completa do aplicativo será disponibilizada junto com o lançamento do AluguelOK.App.";
+          window.location.replace(window.AluguelOKAB.buildAppUrl("Policy", lp, cta || "footer_policy"));
+          return;
         } else if (profile === "Help" || cta === "footer_help") {
-          msg = "A Central de Ajuda do aplicativo entrará no ar junto com o lançamento oficial do AluguelOK.App.";
+          window.location.replace(window.AluguelOKAB.buildAppUrl("Help", lp, cta || "footer_help"));
+          return;
         } else if (cta.indexOf("plan_") === 0) {
           msg = "As análises Compacta, Essencial e Completa serão liberadas assim que a plataforma AluguelOK.App entrar no ar.";
         } else if (cta) {

@@ -1,6 +1,6 @@
 // wwwroot/service-worker.js
 
-const CACHE_NAME = 'aluguelok-v8';
+const CACHE_NAME = 'aluguelok-v9';
 const URLS_TO_CACHE = [
     '/',
     '/em-breve.html',

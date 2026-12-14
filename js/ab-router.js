@@ -211,24 +211,28 @@
     if (variant) params.set("lp", variant);
     if (cta) params.set("c", cta);
 
+    var base = CONFIG.APP_BASE_URL.replace(/\/+$/, "");
+    var query = params.toString();
+    var suffix = query ? "?" + query : "";
+
+    // Termos/Privacidade e Central de Ajuda apontam sempre para as versões oficiais do App
+    if (profile === "Policy") {
+      return base + "/Policy" + suffix;
+    }
+    if (profile === "Help") {
+      return base + "/Help" + suffix;
+    }
+
     if (CONFIG.PRE_LAUNCH_MODE) {
       if (profile) params.set("p", profile);
       var soonQuery = params.toString();
       return getLaunchingSoonBaseUrl() + (soonQuery ? "?" + soonQuery : "");
     }
 
-    var base = CONFIG.APP_BASE_URL.replace(/\/+$/, "");
-
     if (profile === "Inquilino" || profile === "Proprietario") {
-      return base + "/Upload/" + profile + "?" + params.toString();
+      return base + "/Upload/" + profile + suffix;
     }
-    if (profile === "Policy") {
-      return base + "/Policy?" + params.toString();
-    }
-    if (profile === "Help") {
-      return base + "/Help?" + params.toString();
-    }
-    return base + "/?" + params.toString();
+    return base + "/" + suffix;
   }
 
   function stampReferrerUrl(variant, profile, cta) {
