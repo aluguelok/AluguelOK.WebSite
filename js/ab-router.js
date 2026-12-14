@@ -12,9 +12,8 @@
     (document.currentScript && document.currentScript.src) || "";
 
   var CONFIG = {
-    // Enquanto AluguelOK.App não estiver no ar, todos os triggers para o App
-    // redirecionam para a página de "Lançamento Em Breve".
-    PRE_LAUNCH_MODE: true,
+    // Em produção, todos os CTAs apontam diretamente para o AluguelOK.App.
+    PRE_LAUNCH_MODE: false,
     LAUNCHING_SOON_FILE: "em-breve.html",
     APP_BASE_URL: isLocal
       ? "https://localhost:7263"
@@ -188,8 +187,8 @@
   function profileCode(profile) {
     if (!profile) return "G";
     var p = String(profile).toLowerCase();
-    if (p.indexOf("inq") === 0) return "I";
-    if (p.indexOf("prop") === 0) return "P";
+    if (p.indexOf("inq") === 0 || p.indexOf("ten") === 0) return "I";
+    if (p.indexOf("prop") === 0 || p.indexOf("land") === 0 || p.indexOf("own") === 0) return "P";
     return "G";
   }
 
@@ -229,8 +228,11 @@
       return getLaunchingSoonBaseUrl() + (soonQuery ? "?" + soonQuery : "");
     }
 
-    if (profile === "Inquilino" || profile === "Proprietario") {
-      return base + "/Upload/" + profile + suffix;
+    if (profile === "Inquilino" || profile === "Tenant") {
+      return base + "/Upload/Tenant" + suffix;
+    }
+    if (profile === "Proprietario" || profile === "Landlord") {
+      return base + "/Upload/Landlord" + suffix;
     }
     return base + "/" + suffix;
   }

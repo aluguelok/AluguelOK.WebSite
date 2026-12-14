@@ -89,17 +89,17 @@
     <section class="lp-a-grid-bg relative overflow-hidden pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800">
       <div class="container">
         <div class="mx-auto max-w-3xl text-center">
-          <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/30 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-6">
-            <span class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
-            Lançamento Em Breve • Plataforma Beta em Preparação
+          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-6">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Plataforma Beta No Ar • Redirecionando para AluguelOK.App
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-5">
-            Estamos finalizando os últimos ajustes da plataforma AluguelOK.
+            O AluguelOK.App já está disponível para você.
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-            O aplicativo de <strong>Auditoria de Contratos de Aluguel com IA</strong> (envio do arquivo, análise de cláusulas e cálculo automático de riscos e economia) será liberado ao público muito em breve.
+            Você está sendo redirecionado automaticamente para o aplicativo oficial de <strong>Auditoria de Contratos de Aluguel com IA</strong>. Se o redirecionamento não iniciar em instantes, clique no botão abaixo.
           </p>
 
           <!-- Feedback contextual do trigger clicado -->
@@ -108,8 +108,8 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3.5">
-            <a href="./index.html" class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-primary-light-10 hover:text-white transition">
-              <i class="lni lni-arrow-left"></i> Voltar à Página Inicial
+            <a id="redirect-app-btn" href="https://app.aluguelok.com.br/" data-cta="redirect_app" data-profile="" class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-primary-light-10 hover:text-white transition">
+              <i class="lni lni-rocket"></i> Acessar AluguelOK.App Agora
             </a>
             <a href="./ferramentas/index.html" class="inline-flex items-center gap-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-3.5 text-sm font-extrabold text-slate-800 dark:text-slate-100 hover:border-primary transition">
               <i class="lni lni-calculator"></i> Usar Calculadoras Gratuitas
@@ -251,30 +251,29 @@
         var cta = (params.get("c") || "").trim();
         var lp = (params.get("lp") || "").trim();
 
-        var msg = "";
-        if (profile === "Inquilino" || profile === "I") {
-          msg = "Pré-Análise Gratuita (Perfil Inquilino): estamos liberando o envio de contratos muito em breve.";
-        } else if (profile === "Proprietario" || profile === "P") {
-          msg = "Pré-Análise Gratuita (Perfil Proprietário): estamos liberando o envio de minutas muito em breve.";
-        } else if (profile === "Policy" || cta === "footer_policy") {
-          window.location.replace(window.AluguelOKAB.buildAppUrl("Policy", lp, cta || "footer_policy"));
+        var mappedProfile = profile;
+        if (profile === "I" || profile === "Inquilino") mappedProfile = "Tenant";
+        else if (profile === "P" || profile === "Proprietario") mappedProfile = "Landlord";
+        else if (cta === "footer_policy") mappedProfile = "Policy";
+        else if (cta === "footer_help") mappedProfile = "Help";
+
+        var targetUrl = (window.AluguelOKAB && typeof window.AluguelOKAB.buildAppUrl === "function")
+          ? window.AluguelOKAB.buildAppUrl(mappedProfile, lp, cta)
+          : "https://app.aluguelok.com.br/";
+
+        var btn = document.getElementById("redirect-app-btn");
+        if (btn) btn.setAttribute("href", targetUrl);
+
+        if (window.location.protocol !== "file:") {
+          window.location.replace(targetUrl);
           return;
-        } else if (profile === "Help" || cta === "footer_help") {
-          window.location.replace(window.AluguelOKAB.buildAppUrl("Help", lp, cta || "footer_help"));
-          return;
-        } else if (cta.indexOf("plan_") === 0) {
-          msg = "As análises Compacta, Essencial e Completa serão liberadas assim que a plataforma AluguelOK.App entrar no ar.";
-        } else if (cta) {
-          msg = "A funcionalidade selecionada faz parte do aplicativo AluguelOK.App e estará disponível no lançamento em breve.";
         }
 
-        if (msg) {
-          var box = document.getElementById("launch-context-box");
-          var textEl = document.getElementById("launch-context-text");
-          if (box && textEl) {
-            textEl.textContent = msg;
-            box.classList.remove("hidden");
-          }
+        var box = document.getElementById("launch-context-box");
+        var textEl = document.getElementById("launch-context-text");
+        if (box && textEl) {
+          textEl.textContent = "Redirecionando para: " + targetUrl;
+          box.classList.remove("hidden");
         }
 
         if (typeof window.clarity === "function") {
