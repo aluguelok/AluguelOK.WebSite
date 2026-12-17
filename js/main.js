@@ -23,16 +23,87 @@
     return theme;
   }
 
+  function setIconButton(btn, iconClass) {
+    if (!btn) return;
+    var icon = document.createElement("i");
+    icon.className = iconClass;
+    icon.setAttribute("aria-hidden", "true");
+    btn.replaceChildren(icon);
+  }
+
   function applyTheme(theme) {
     var html = document.documentElement;
     var webThemeBtn = document.querySelector("[data-web-trigger=web-theme]");
     html.dataset.webTheme = theme;
     if (webThemeBtn) {
-      webThemeBtn.innerHTML =
-        theme === "dark"
-          ? '<i class="lni lni-sun"></i>'
-          : '<i class="lni lni-night"></i>';
+      setIconButton(webThemeBtn, theme === "dark" ? "lni lni-sun" : "lni lni-night");
     }
+  }
+
+  function initConsentBanner() {
+    try {
+      if (window.location && window.location.protocol === "file:") return;
+      var saved = localStorage.getItem("AluguelOK_WebConsentGiven");
+      if (saved === "true" || saved === "false") return;
+      if (document.getElementById("aluguelok-consent-banner")) return;
+
+      var wrap = document.createElement("aside");
+      wrap.id = "aluguelok-consent-banner";
+      wrap.setAttribute("role", "dialog");
+      wrap.setAttribute("aria-label", "Preferências de privacidade e cookies");
+      wrap.className = "fixed bottom-4 right-4 left-4 sm:left-auto z-50 max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 shadow-2xl text-xs text-slate-600 dark:text-slate-300";
+
+      var title = document.createElement("p");
+      title.className = "font-bold text-slate-900 dark:text-white mb-1";
+      title.textContent = "Privacidade e Cookies";
+
+      var desc = document.createElement("p");
+      desc.className = "leading-relaxed mb-3";
+      desc.appendChild(document.createTextNode("Usamos cookies essenciais e, com seu aceite em produção, métricas de usabilidade (Microsoft Clarity com mascaramento de dados). Leia nossos "));
+
+      var policyLink = document.createElement("a");
+      var policyHref = (window.AluguelOKAB && typeof window.AluguelOKAB.buildAppUrl === "function")
+        ? window.AluguelOKAB.buildAppUrl("Policy", window.AluguelOKAB.getVariant ? window.AluguelOKAB.getVariant() : "", "consent_banner")
+        : "https://app.aluguelok.com.br/Policy";
+      policyLink.href = policyHref;
+      policyLink.target = "_blank";
+      policyLink.rel = "noopener noreferrer";
+      policyLink.className = "font-semibold text-primary underline";
+      policyLink.textContent = "Termos e Privacidade";
+      desc.appendChild(policyLink);
+      desc.appendChild(document.createTextNode("."));
+
+      var actions = document.createElement("div");
+      actions.className = "flex items-center justify-end gap-2";
+
+      var rejectBtn = document.createElement("button");
+      rejectBtn.type = "button";
+      rejectBtn.className = "rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition";
+      rejectBtn.textContent = "Recusar";
+      rejectBtn.addEventListener("click", function () {
+        try { localStorage.setItem("AluguelOK_WebConsentGiven", "false"); } catch (e) {}
+        wrap.remove();
+      });
+
+      var acceptBtn = document.createElement("button");
+      acceptBtn.type = "button";
+      acceptBtn.className = "rounded-lg bg-primary px-3.5 py-1.5 font-bold text-white hover:bg-primary-light-10 transition";
+      acceptBtn.textContent = "Aceitar";
+      acceptBtn.addEventListener("click", function () {
+        try { localStorage.setItem("AluguelOK_WebConsentGiven", "true"); } catch (e) {}
+        wrap.remove();
+        if (typeof window.__loadWebClarityIfConsented === "function") {
+          window.__loadWebClarityIfConsented();
+        }
+      });
+
+      actions.appendChild(rejectBtn);
+      actions.appendChild(acceptBtn);
+      wrap.appendChild(title);
+      wrap.appendChild(desc);
+      wrap.appendChild(actions);
+      document.body.appendChild(wrap);
+    } catch (e) {}
   }
 
   function initUI() {
@@ -46,11 +117,11 @@
       if (state === true) {
         navbar.classList.add("menu-show");
         navbarToggler.setAttribute("aria-expanded", "true");
-        navbarToggler.innerHTML = '<i class="lni lni-close"></i>';
+        setIconButton(navbarToggler, "lni lni-close");
       } else if (state === false) {
         navbar.classList.remove("menu-show");
         navbarToggler.setAttribute("aria-expanded", "false");
-        navbarToggler.innerHTML = '<i class="lni lni-menu"></i>';
+        setIconButton(navbarToggler, "lni lni-menu");
       } else {
         toggleNavbarMenu(!navbar.classList.contains("menu-show"));
       }
@@ -174,6 +245,8 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
+    initConsentBanner();
   }
 
   if (document.readyState === "loading") {

@@ -360,27 +360,30 @@
     bar.id = "aluguelok-ab-debug";
     bar.style.cssText =
       "position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f172a;color:#fff;padding:8px 12px;border-radius:12px;font-size:12px;font-family:Inter,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 10px 25px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);";
-    bar.innerHTML =
-      '<span style="opacity:.75;">A/B (' +
-      _assignmentSource +
-      '):</span>' +
-      ["A", "B", "C"]
-        .map(function (v) {
-          var active = v === variant;
-          return (
-            '<a href="?lp=' +
-            v +
-            '&debug=1" style="padding:3px 9px;border-radius:6px;text-decoration:none;font-weight:700;' +
-            (active
-              ? "background:#0d6efd;color:#fff;"
-              : "background:rgba(255,255,255,0.1);color:#cbd5e1;") +
-            '">' +
-            v +
-            "</a>"
-          );
-        })
-        .join("") +
-      '<a href="?reset_ab=1&debug=1" style="margin-left:4px;color:#38bdf8;text-decoration:underline;">Sortear</a>';
+    var label = document.createElement("span");
+    label.style.opacity = "0.75";
+    label.textContent = "A/B (" + _assignmentSource + "):";
+    bar.appendChild(label);
+
+    ["A", "B", "C"].forEach(function (v) {
+      var active = v === variant;
+      var link = document.createElement("a");
+      link.href = "?lp=" + v + "&debug=1";
+      link.textContent = v;
+      link.style.cssText =
+        "padding:3px 9px;border-radius:6px;text-decoration:none;font-weight:700;" +
+        (active
+          ? "background:#0d6efd;color:#fff;"
+          : "background:rgba(255,255,255,0.1);color:#cbd5e1;");
+      bar.appendChild(link);
+    });
+
+    var resetLink = document.createElement("a");
+    resetLink.href = "?reset_ab=1&debug=1";
+    resetLink.textContent = "Sortear";
+    resetLink.style.cssText =
+      "margin-left:4px;color:#38bdf8;text-decoration:underline;";
+    bar.appendChild(resetLink);
     document.body.appendChild(bar);
   }
 
@@ -504,7 +507,28 @@
     }
   }
 
+  function unregisterLocalServiceWorker() {
+    if (!isLocal) return;
+    try {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) {
+            reg.unregister();
+          });
+        });
+      }
+      if ("caches" in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            caches.delete(k);
+          });
+        });
+      }
+    } catch (e) {}
+  }
+
   function init() {
+    unregisterLocalServiceWorker();
     var pageKind = document.querySelector('meta[name="aluguelok-page-kind"]');
     if (pageKind && pageKind.getAttribute("content") === "content") {
       // Páginas editoriais/calculadoras: preserva variante já sorteada sem consumir slot do A/B

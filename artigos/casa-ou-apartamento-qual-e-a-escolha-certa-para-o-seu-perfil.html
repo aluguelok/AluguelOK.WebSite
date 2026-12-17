@@ -3,6 +3,7 @@
 <head>    <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.aluguelok.com.br https://aluguelok-api.localhost https://localhost:7262 https://servicodados.ibge.gov.br https://www.clarity.ms https://*.clarity.ms https://c.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.adtrafficquality.google; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google;" />
     <meta name="aluguelok-page-kind" content="content" />
 
     <!-- SEO Meta Tags Básicas (Otimizadas para 2026: Intenção, IA e AEO) -->
@@ -38,8 +39,8 @@
     <link rel="manifest" href="../favicon/site.webmanifest" />
 
     <!-- CSS Essencial -->
-    <link rel="stylesheet" href="https://cdn.lineicons.com/4.0/lineicons.css" />
-    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../lib/lineicons/lineicons.css?v=20261217" />
+    <link rel="stylesheet" href="../css/main.css?v=20261217" />
 
     <!-- Schema.org JSON-LD (Otimizado para GEO, AI Overviews e Buscas Respostas) -->
     <script type="application/ld+json">
@@ -122,15 +123,24 @@
 
     <!-- AdSense (Mantido rigorosamente intacto) -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6059759279861580" crossorigin="anonymous"></script>
-    <!-- Microsoft Clarity (somente produção; ignorado em ambiente local) -->
+    <!-- Microsoft Clarity (somente produção E mediante consentimento explícito LGPD) -->
     <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            var h=(c.location&&c.location.hostname||"").toLowerCase();
-            if((c.location&&c.location.protocol==="file:")||!h||/^(localhost|0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(h)||/\.(localhost|local)$/i.test(h))return;
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "y18bdk5t96");
+        window.__loadWebClarityIfConsented = function () {
+            try {
+                if (window.__webClarityInjected) return;
+                var h = (window.location && window.location.hostname || "").toLowerCase();
+                if ((window.location && window.location.protocol === "file:") || !h || /^(localhost|0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(h) || /\.(localhost|local)$/i.test(h)) return;
+                if (localStorage.getItem("AluguelOK_WebConsentGiven") !== "true") return;
+                window.__webClarityInjected = true;
+                window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+                var t = document.createElement("script");
+                t.async = true;
+                t.src = "https://www.clarity.ms/tag/y18bdk5t96";
+                var y = document.getElementsByTagName("script")[0];
+                y.parentNode.insertBefore(t, y);
+            } catch (e) { }
+        };
+        window.__loadWebClarityIfConsented();
     </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
@@ -395,8 +405,8 @@
   </button>
 
     <!-- Scripts -->
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=20261217"></script>
     
-  <script src="../js/ab-router.js"></script>
+  <script src="../js/ab-router.js?v=20261217"></script>
 </body>
 </html>

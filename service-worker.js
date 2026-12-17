@@ -1,6 +1,6 @@
 // wwwroot/service-worker.js
 
-const CACHE_NAME = 'aluguelok-v13';
+const CACHE_NAME = 'aluguelok-v16';
 const IS_LOCAL_HOST = /^(localhost|127\.0\.0\.1)$/i.test(self.location.hostname) || /\.(localhost|local)$/i.test(self.location.hostname);
 const URLS_TO_CACHE = [
     '/',
@@ -8,9 +8,11 @@ const URLS_TO_CACHE = [
     '/lp/a.html',
     '/lp/b.html',
     '/lp/c.html',
-    '/css/main.css',
-    '/js/main.js',
-    '/js/ab-router.js',
+    '/css/main.css?v=20261217',
+    '/lib/lineicons/lineicons.css?v=20261217',
+    '/lib/lineicons/fonts/lineicons.woff2',
+    '/js/main.js?v=20261217',
+    '/js/ab-router.js?v=20261217',
     '/favicon/favicon-32x32.png',
     '/img/logo/aluguelok-white.png',
     '/img/logo/aluguelok-blue.png'

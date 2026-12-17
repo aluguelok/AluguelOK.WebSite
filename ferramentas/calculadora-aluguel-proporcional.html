@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>    <meta charset="UTF-8" />
+<head>
+    <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.aluguelok.com.br https://aluguelok-api.localhost https://localhost:7262 https://servicodados.ibge.gov.br https://www.clarity.ms https://*.clarity.ms https://c.clarity.ms https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.adtrafficquality.google; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google;" />
     <meta name="aluguelok-page-kind" content="content" />
     <title>Calculadora de Aluguel Proporcional (Boleto Quebrado) | AluguelOK</title>
     <meta name="description" content="Calcule o aluguel proporcional (fração de dias) exato do primeiro ou último mês de contrato. Resolva o famoso 'boleto quebrado'." />
@@ -25,8 +27,8 @@
     <link rel="manifest" href="../favicon/site.webmanifest" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="https://cdn.lineicons.com/4.0/lineicons.css" />
-    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../lib/lineicons/lineicons.css?v=20261217" />
+    <link rel="stylesheet" href="../css/main.css?v=20261217" />
 
     <!-- Schema.org -->
     <script type="application/ld+json">
@@ -46,15 +48,24 @@
             }
         ]
     </script>
-    <!-- Microsoft Clarity (somente produção; ignorado em ambiente local) -->
+    <!-- Microsoft Clarity (somente produção E mediante consentimento explícito LGPD) -->
     <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            var h=(c.location&&c.location.hostname||"").toLowerCase();
-            if((c.location&&c.location.protocol==="file:")||!h||/^(localhost|0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(h)||/\.(localhost|local)$/i.test(h))return;
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "y18bdk5t96");
+        window.__loadWebClarityIfConsented = function () {
+            try {
+                if (window.__webClarityInjected) return;
+                var h = (window.location && window.location.hostname || "").toLowerCase();
+                if ((window.location && window.location.protocol === "file:") || !h || /^(localhost|0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(h) || /\.(localhost|local)$/i.test(h)) return;
+                if (localStorage.getItem("AluguelOK_WebConsentGiven") !== "true") return;
+                window.__webClarityInjected = true;
+                window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+                var t = document.createElement("script");
+                t.async = true;
+                t.src = "https://www.clarity.ms/tag/y18bdk5t96";
+                var y = document.getElementsByTagName("script")[0];
+                y.parentNode.insertBefore(t, y);
+            } catch (e) { }
+        };
+        window.__loadWebClarityIfConsented();
     </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
@@ -214,7 +225,8 @@
                         -->
                     </div>
                 </div>
-            </div>        </section>
+            </div>
+        </section>
     </main>
 
     <!-- Leitura Recomendada (Card layout, perfectly spaced) -->
@@ -373,44 +385,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
                                             function renderPartial() {
                                                 resultBox.className = 'bg-white dark:bg-body-dark-12/10 rounded-2xl shadow-card-1 p-8 border-t-4 border-yellow-400 dark:border-alpha-dark text-center';
-                                                resultBox.innerHTML = `
-                                                    <i class="lni lni-warning text-4xl text-yellow-400 mb-4 block"></i>
-                                                    <h3 class="text-xl font-bold mb-2">Atenção</h3>
-                                                    <p class="text-gray-500">Preencha o valor do aluguel e a data exata da entrega das chaves ao lado.</p>
-                                                `;
+                                                const icon = document.createElement('i');
+                                                icon.className = 'lni lni-warning text-4xl text-yellow-400 mb-4 block';
+                                                const heading = document.createElement('h3');
+                                                heading.className = 'text-xl font-bold mb-2';
+                                                heading.textContent = 'Atenção';
+                                                const msg = document.createElement('p');
+                                                msg.className = 'text-gray-500';
+                                                msg.textContent = 'Preencha o valor do aluguel e a data exata da entrega das chaves ao lado.';
+                                                resultBox.replaceChildren(icon, heading, msg);
                                             }
 
                                             function renderResult(days, val, totalRent, base, type) {
                                                 resultBox.className = 'bg-primary text-white rounded-2xl shadow-card-1 p-8 text-center';
 
-                                                let textType = type === 'inicio' ? "de moradia no primeiro mês" : "até a rescisão do contrato";
+                                                const textType = type === 'inicio' ? 'de moradia no primeiro mês' : 'até a rescisão do contrato';
+                                                const fmtVal = val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                                const fmtTotal = totalRent.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-                                                resultBox.innerHTML = `
-                                                    <div class="mb-2 text-primary-200 font-semibold tracking-wider text-sm">Valor Proporcional Devido</div>
-                                                    <div class="text-4xl md:text-5xl font-black mb-6">
-                                                        <span class="text-xl inline-block align-top mt-1 font-normal opacity-80">R$</span>
-                                                        ${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                    </div>
+                                                const title = document.createElement('div');
+                                                title.className = 'mb-2 text-primary-200 font-semibold tracking-wider text-sm';
+                                                title.textContent = 'Valor Proporcional Devido';
 
-                                                    <div class="bg-black/20 rounded-lg p-4 text-left">
-                                                        <div class="flex justify-between items-center mb-2">
-                                                            <span class="text-primary-100 text-sm">Base de Cálculo:</span>
-                                                            <span class="font-bold">${base} dias</span>
-                                                        </div>
-                                                        <div class="flex justify-between items-center mb-4">
-                                                            <span class="text-primary-100 text-sm">Dias cobrados (${textType}):</span>
-                                                            <span class="font-bold">${days} dias</span>
-                                                        </div>
-                                                        <div class="text-xs text-primary-200 border-t border-white/10 pt-3 flex items-center justify-center gap-1">
-                                                            <i class="lni lni-calculator text-sm"></i>
-                                                            Fórmula: (R$ ${totalRent.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ${base}) × ${days}
-                                                        </div>
-                                                    </div>
-                                                `;
+                                                const bigVal = document.createElement('div');
+                                                bigVal.className = 'text-4xl md:text-5xl font-black mb-6';
+                                                const currSpan = document.createElement('span');
+                                                currSpan.className = 'text-xl inline-block align-top mt-1 font-normal opacity-80';
+                                                currSpan.textContent = 'R$ ';
+                                                bigVal.appendChild(currSpan);
+                                                bigVal.appendChild(document.createTextNode(fmtVal));
+
+                                                const box = document.createElement('div');
+                                                box.className = 'bg-black/20 rounded-lg p-4 text-left';
+
+                                                const row1 = document.createElement('div');
+                                                row1.className = 'flex justify-between items-center mb-2';
+                                                const r1Lbl = document.createElement('span');
+                                                r1Lbl.className = 'text-primary-100 text-sm';
+                                                r1Lbl.textContent = 'Base de Cálculo:';
+                                                const r1Val = document.createElement('span');
+                                                r1Val.className = 'font-bold';
+                                                r1Val.textContent = `${base} dias`;
+                                                row1.appendChild(r1Lbl);
+                                                row1.appendChild(r1Val);
+
+                                                const row2 = document.createElement('div');
+                                                row2.className = 'flex justify-between items-center mb-4';
+                                                const r2Lbl = document.createElement('span');
+                                                r2Lbl.className = 'text-primary-100 text-sm';
+                                                r2Lbl.textContent = `Dias cobrados (${textType}):`;
+                                                const r2Val = document.createElement('span');
+                                                r2Val.className = 'font-bold';
+                                                r2Val.textContent = `${days} dias`;
+                                                row2.appendChild(r2Lbl);
+                                                row2.appendChild(r2Val);
+
+                                                const formula = document.createElement('div');
+                                                formula.className = 'text-xs text-primary-200 border-t border-white/10 pt-3 flex items-center justify-center gap-1';
+                                                const calcIcon = document.createElement('i');
+                                                calcIcon.className = 'lni lni-calculator text-sm';
+                                                formula.appendChild(calcIcon);
+                                                formula.appendChild(document.createTextNode(` Fórmula: (R$ ${fmtTotal} / ${base}) × ${days}`));
+
+                                                box.appendChild(row1);
+                                                box.appendChild(row2);
+                                                box.appendChild(formula);
+                                                resultBox.replaceChildren(title, bigVal, box);
                                             }
+
                                         });</script>
 
-    <script src="../js/main.js"></script>
-  <script src="../js/ab-router.js"></script>
+    <script src="../js/main.js?v=20261217"></script>
+  <script src="../js/ab-router.js?v=20261217"></script>
 </body>
 </html>
