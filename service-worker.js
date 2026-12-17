@@ -1,6 +1,7 @@
 // wwwroot/service-worker.js
 
-const CACHE_NAME = 'aluguelok-v11';
+const CACHE_NAME = 'aluguelok-v13';
+const IS_LOCAL_HOST = /^(localhost|127\.0\.0\.1)$/i.test(self.location.hostname) || /\.(localhost|local)$/i.test(self.location.hostname);
 const URLS_TO_CACHE = [
     '/',
     '/em-breve.html',
@@ -18,14 +19,15 @@ const URLS_TO_CACHE = [
 self.addEventListener('install', event => {
     // Força a nova versão a assumir o controle imediatamente
     self.skipWaiting();
+    if (IS_LOCAL_HOST) return;
     event.waitUntil(
         caches.open(CACHE_NAME).then(cache => cache.addAll(URLS_TO_CACHE))
     );
 });
 
 self.addEventListener('activate', event => {
-    // Limpa caches antigos (ex: aluguelok-v1)
-    const cacheAllowlist = [CACHE_NAME];
+    // Limpa caches antigos (em ambiente local, limpa tudo)
+    const cacheAllowlist = IS_LOCAL_HOST ? [] : [CACHE_NAME];
     event.waitUntil(
         caches.keys().then(cacheNames => {
             return Promise.all(
@@ -39,8 +41,9 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Estratégia: Stale-While-Revalidate apenas para GET da mesma origem (nunca intercepta APIs externas)
+// Estratégia: Stale-While-Revalidate apenas para GET da mesma origem (nunca intercepta APIs externas ou localhost)
 self.addEventListener('fetch', event => {
+    if (IS_LOCAL_HOST) return;
     if (event.request.method !== 'GET') return;
     const reqUrl = new URL(event.request.url);
     if (reqUrl.origin !== self.location.origin) return;

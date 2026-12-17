@@ -4,9 +4,14 @@
   // =========================================================================
   // CONFIGURAÇÃO CENTRAL DA INTEGRAÇÃO COM O APP (AluguelOK.App)
   // =========================================================================
+  var _hostname = ((window.location && window.location.hostname) || "").toLowerCase();
+  var isSubdomainLocalhost = /\.(localhost|local)$/i.test(_hostname);
   var isLocal =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
+    window.location.protocol === "file:" ||
+    _hostname === "localhost" ||
+    _hostname === "127.0.0.1" ||
+    /^(0\.0\.0\.0|::1|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(_hostname) ||
+    isSubdomainLocalhost;
 
   var _scriptSrc =
     (document.currentScript && document.currentScript.src) || "";
@@ -15,12 +20,20 @@
     // Em produção, todos os CTAs apontam diretamente para o AluguelOK.App.
     PRE_LAUNCH_MODE: false,
     LAUNCHING_SOON_FILE: "em-breve.html",
-    APP_BASE_URL: isLocal
-      ? "https://localhost:7263"
-      : "https://app.aluguelok.com.br",
-    API_BASE_URL: isLocal
-      ? "https://localhost:7262"
-      : "https://api.aluguelok.com.br",
+    APP_BASE_URL: isSubdomainLocalhost
+      ? "https://aluguelok-app.localhost"
+      : isLocal
+        ? "https://localhost:7263"
+        : "https://app.aluguelok.com.br",
+    API_BASE_URL: isSubdomainLocalhost
+      ? "https://aluguelok-api.localhost"
+      : isLocal
+        ? "https://localhost:7262"
+        : "https://api.aluguelok.com.br",
+    WEBSITE_BASE_URL:
+      isLocal && window.location && window.location.origin && window.location.origin !== "null"
+        ? window.location.origin
+        : "https://aluguelok.com.br",
     ASSIGN_TIMEOUT_MS: 550,
     STORAGE_KEY: "aluguelok_ab_variant",
     VARIANTS: ["A", "B", "C"],
@@ -269,7 +282,32 @@
     } catch (e) {}
   }
 
+  function rewriteStaticProductionLinksInLocal() {
+    if (!isLocal) return;
+    var appBase = CONFIG.APP_BASE_URL.replace(/\/+$/, "");
+    var webBase = CONFIG.WEBSITE_BASE_URL.replace(/\/+$/, "");
+
+    document.querySelectorAll("a[href]").forEach(function (el) {
+      if (el.hasAttribute("data-cta")) return;
+      var href = el.getAttribute("href");
+      if (!href) return;
+
+      if (/^https:\/\/app\.aluguelok\.com\.br/i.test(href)) {
+        el.setAttribute(
+          "href",
+          href.replace(/^https:\/\/app\.aluguelok\.com\.br/i, appBase)
+        );
+      } else if (/^https:\/\/(www\.)?aluguelok\.com\.br/i.test(href)) {
+        el.setAttribute(
+          "href",
+          href.replace(/^https:\/\/(www\.)?aluguelok\.com\.br/i, webBase)
+        );
+      }
+    });
+  }
+
   function bindCTAs(variant) {
+    rewriteStaticProductionLinksInLocal();
     var nodes = document.querySelectorAll("[data-cta]");
     nodes.forEach(function (el) {
       var profile = el.getAttribute("data-profile") || "";
