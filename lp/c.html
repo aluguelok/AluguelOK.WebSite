@@ -82,7 +82,7 @@
 
           <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-white text-lg" aria-label="Alternar tema" data-web-trigger="web-theme"></button>
 
-          <a href="https://app.aluguelok.com.br/Upload/Tenant" id="lpC-nav-cta" data-cta="nav" data-profile="Inquilino" class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-extrabold text-primary hover:text-primary shadow-sm hover:bg-blue-50 transition">
+          <a href="https://app.aluguelok.com.br/" id="lpC-nav-cta" data-cta="nav" data-profile="" class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-extrabold text-primary hover:text-primary shadow-sm hover:bg-blue-50 transition">
             Começar Grátis
           </a>
 
@@ -297,7 +297,7 @@
               <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-5">
                 Após enviar o contrato na dropzone, nossa plataforma libera gratuitamente o diagnóstico inicial com a <strong>Nota (A–E)</strong>, o <strong>Resumo Simplificado</strong>, o <strong>placar por categoria</strong> (Ilegalidades, Abusividades, Injustiças e Ausências) e o <strong>Prejuízo Potencial Anual</strong>.
               </p>
-              <a href="https://app.aluguelok.com.br/Upload/Tenant" data-cta="pre_analise" data-profile="Inquilino" class="lpC-dynamic-cta inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3.5 text-sm font-extrabold text-white hover:text-white shadow-sm transition">
+              <a href="https://app.aluguelok.com.br/" data-cta="pre_analise" data-profile="" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3.5 text-sm font-extrabold text-white hover:text-white shadow-sm transition">
                 <i class="lni lni-upload"></i> Enviar Contrato para Pré-Análise Grátis
               </a>
             </div>
@@ -334,7 +334,7 @@
             <p class="text-3xl font-black mt-2">R$ 39,99</p>
             <span class="text-xs text-slate-500 dark:text-slate-400 mb-5">30 dias de acesso</span>
             <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-grow">Score geral, resumo simplificado e inconsistências encontradas.</p>
-            <a href="https://app.aluguelok.com.br/Upload/Tenant" data-cta="plan_compacta" data-profile="Inquilino" class="lpC-dynamic-cta block text-center rounded-xl border border-primary py-3 text-sm font-bold text-primary hover:bg-primary hover:text-white transition">Testar Grátis</a>
+            <a href="https://app.aluguelok.com.br/" data-cta="plan_compacta" data-profile="" class="block text-center rounded-xl border border-primary py-3 text-sm font-bold text-primary hover:bg-primary hover:text-white transition">Testar Grátis</a>
           </div>
           <div class="rounded-2xl border-2 border-primary bg-blue-50/40 dark:bg-slate-900 p-7 shadow-lg flex flex-col">
             <span class="text-[11px] font-extrabold uppercase text-primary mb-1">Recomendada</span>
@@ -342,14 +342,14 @@
             <p class="text-3xl font-black mt-1">R$ 69,99</p>
             <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-5">90 dias de acesso</span>
             <p class="text-sm text-slate-700 dark:text-slate-300 mb-6 flex-grow">Tudo da Análise Compacta + Equilíbrio, Condições Financeiras, 4 Índices, Desequilíbrios e Prejuízo Potencial.</p>
-            <a href="https://app.aluguelok.com.br/Upload/Tenant" data-cta="plan_essencial" data-profile="Inquilino" class="lpC-dynamic-cta block text-center rounded-xl bg-primary py-3 text-sm font-extrabold text-white hover:text-white hover:bg-primary-light-10 transition">Auditar Agora</a>
+            <a href="https://app.aluguelok.com.br/" data-cta="plan_essencial" data-profile="" class="block text-center rounded-xl bg-primary py-3 text-sm font-extrabold text-white hover:text-white hover:bg-primary-light-10 transition">Auditar Agora</a>
           </div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-7 shadow-xl flex flex-col">
             <h3 class="font-extrabold text-lg">Análise Completa</h3>
             <p class="text-3xl font-black mt-2">R$ 189,99</p>
             <span class="text-xs text-slate-500 dark:text-slate-400 mb-5">360 dias de acesso</span>
             <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-grow">Visão 360º: Contradições, Ausências, Simulador de Saída, Responsabilidades e Guia de Vistoria.</p>
-            <a href="https://app.aluguelok.com.br/Upload/Tenant" data-cta="plan_completa" data-profile="Inquilino" class="lpC-dynamic-cta block text-center rounded-xl bg-slate-900 dark:bg-white py-3 text-sm font-extrabold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 hover:text-white dark:hover:text-slate-900 transition">Auditoria 360º</a>
+            <a href="https://app.aluguelok.com.br/" data-cta="plan_completa" data-profile="" class="block text-center rounded-xl bg-slate-900 dark:bg-white py-3 text-sm font-extrabold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 hover:text-white dark:hover:text-slate-900 transition">Auditoria 360º</a>
           </div>
         </div>
 
@@ -505,14 +505,9 @@
           cardsEl.replaceChildren.apply(cardsEl, nodes);
         }
 
-        // Atualiza data-profile de todos os CTAs dinâmicos
+        // Atualiza data-profile apenas do CTA explícito por perfil
         var primary = document.getElementById("lpC-hero-cta-primary");
-        var navCta = document.getElementById("lpC-nav-cta");
         if (primary) primary.setAttribute("data-profile", p);
-        if (navCta) navCta.setAttribute("data-profile", p);
-        document.querySelectorAll(".lpC-dynamic-cta").forEach(function (el) {
-          el.setAttribute("data-profile", p);
-        });
         if (window.AluguelOKAB) {
           window.AluguelOKAB.bindCTAs(window.AluguelOKAB.getVariant());
         }
